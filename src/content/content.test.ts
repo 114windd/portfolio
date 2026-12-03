@@ -109,10 +109,8 @@ describe("experience and profile", () => {
     expect(publicFile(profile.photo.src)).toBe(true);
   });
 
-  it("invites contact on LinkedIn, X or email", () => {
-    expect(profile.contactNote).toBe(
-      "I'm looking for growth internships at consumer and crypto apps. Message me on LinkedIn, X or email and I'll get back to you.",
-    );
+  it("carries no contact note copy", () => {
+    expect(profile).not.toHaveProperty("contactNote");
   });
 
   it("only highlights phrases that appear word for word in the about text", () => {

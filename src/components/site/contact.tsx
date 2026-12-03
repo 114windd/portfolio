@@ -38,43 +38,38 @@ export function Contact() {
           <Bounce text="Let's talk" />
         </h2>
 
-        <div className="mt-10 grid gap-10 lg:grid-cols-12 lg:gap-12">
-          <Reveal className="lg:col-span-5">
-            <p className="max-w-md text-lg leading-relaxed text-cream/85">{profile.contactNote}</p>
-          </Reveal>
-          <ul className="space-y-3 lg:col-span-7">
-            {profile.socials.map((social, i) => {
-              const Icon = socialIcon(social.label);
-              return (
-                <li key={social.href}>
-                  <Reveal delay={i * 0.08} y={20}>
-                    <a
-                      href={social.href}
-                      {...externalLinkProps(social.href)}
-                      className={cn(
-                        "springy group flex items-center justify-between gap-4 rounded-[1.75rem] bg-story px-4 py-4 ring-1 ring-cream/10 hover:-translate-y-1 hover:bg-story-2 sm:px-6 sm:py-5",
-                        i % 2 ? "hover:rotate-[0.6deg]" : "hover:-rotate-[0.6deg]",
-                      )}
-                    >
-                      <span className="flex min-w-0 items-center gap-4">
-                        <span className="springy grid size-12 shrink-0 place-items-center rounded-full bg-night-2 ring-1 ring-cream/15 group-hover:-rotate-12 group-hover:bg-lavender-deep sm:size-14">
-                          <Icon className="size-5" />
-                        </span>
-                        <span className="min-w-0">
-                          <span className="block font-display text-2xl font-semibold sm:text-4xl">{social.label}</span>
-                          <span className="block truncate text-sm text-mist sm:text-base">{social.handle}</span>
-                        </span>
+        <ul className="mt-10 space-y-3">
+          {profile.socials.map((social, i) => {
+            const Icon = socialIcon(social.label);
+            return (
+              <li key={social.href}>
+                <Reveal delay={i * 0.08} y={20}>
+                  <a
+                    href={social.href}
+                    {...externalLinkProps(social.href)}
+                    className={cn(
+                      "springy group flex items-center justify-between gap-4 rounded-[1.75rem] bg-story px-4 py-4 ring-1 ring-cream/10 hover:-translate-y-1 hover:bg-story-2 sm:px-6 sm:py-5",
+                      i % 2 ? "hover:rotate-[0.6deg]" : "hover:-rotate-[0.6deg]",
+                    )}
+                  >
+                    <span className="flex min-w-0 items-center gap-4">
+                      <span className="springy grid size-12 shrink-0 place-items-center rounded-full bg-night-2 ring-1 ring-cream/15 group-hover:-rotate-12 group-hover:bg-lavender-deep sm:size-14">
+                        <Icon className="size-5" />
                       </span>
-                      <span className="springy grid size-11 shrink-0 place-items-center rounded-full bg-cream text-night group-hover:scale-110 group-hover:rotate-45">
-                        <ArrowUpRight className="size-5" />
+                      <span className="min-w-0">
+                        <span className="block font-display text-2xl font-semibold sm:text-4xl">{social.label}</span>
+                        <span className="block truncate text-sm text-mist sm:text-base">{social.handle}</span>
                       </span>
-                    </a>
-                  </Reveal>
-                </li>
-              );
-            })}
-          </ul>
-        </div>
+                    </span>
+                    <span className="springy grid size-11 shrink-0 place-items-center rounded-full bg-cream text-night group-hover:scale-110 group-hover:rotate-45">
+                      <ArrowUpRight className="size-5" />
+                    </span>
+                  </a>
+                </Reveal>
+              </li>
+            );
+          })}
+        </ul>
       </div>
 
       <div className="relative mt-16 h-[var(--scene-h)] sm:mt-20">
