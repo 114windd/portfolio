@@ -177,19 +177,13 @@ function Actions({ project }: { project: Project }) {
             </DemoDialog>
           );
         }
-        const primary = action.kind === "live";
         return (
           <a
             key={action.kind}
             href={action.href}
             target="_blank"
             rel="noreferrer"
-            className={cn(
-              "springy group inline-flex h-11 items-center gap-2 rounded-full px-5 text-[15px] font-bold hover:-translate-y-1",
-              primary
-                ? "bg-cream text-night hover:-rotate-2 hover:bg-moon"
-                : "text-cream ring-2 ring-cream/25 hover:rotate-1 hover:bg-cream/10 hover:ring-cream/45",
-            )}
+            className="springy group inline-flex h-11 items-center gap-2 rounded-full px-5 text-[15px] font-bold text-cream ring-2 ring-cream/25 hover:-translate-y-1 hover:rotate-1 hover:bg-cream/10 hover:ring-cream/45"
           >
             {action.label}
             <ArrowUpRight className="springy size-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />

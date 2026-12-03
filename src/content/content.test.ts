@@ -89,6 +89,10 @@ describe("navigation", () => {
 });
 
 describe("experience and profile", () => {
+  it("carries no availability banner copy", () => {
+    expect(profile).not.toHaveProperty("availability");
+  });
+
   it("shows BNB Chain, Pudgy Penguins and FryingPan with logos that exist", () => {
     expect(experience.map((e) => e.company)).toEqual(["BNB Chain", "Pudgy Penguins", "FryingPan"]);
     for (const role of experience) expect(publicFile(role.logo.src), role.logo.src).toBe(true);

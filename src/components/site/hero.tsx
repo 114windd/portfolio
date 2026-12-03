@@ -40,15 +40,7 @@ export function Hero() {
         className="relative mx-auto w-full max-w-6xl px-5 pt-28 sm:px-8 sm:pt-36"
         style={reduce ? undefined : { y: lift, opacity: fade }}
       >
-        <p
-          className="hero-fade inline-flex items-center gap-2.5 rounded-[1.1rem] bg-story px-4 py-1.5 text-sm font-semibold text-cream/90 ring-1 ring-cream/10 sm:rounded-full"
-          style={{ "--d": "100ms" } as Vars}
-        >
-          <span aria-hidden className="flicker size-2 shrink-0 rounded-full bg-lantern shadow-[0_0_10px_2px_rgb(255_199_115/0.55)]" />
-          {profile.availability}
-        </p>
-
-        <p className="hero-fade mt-7 font-hand text-3xl text-lavender sm:text-4xl" style={{ "--d": "250ms" } as Vars}>
+        <p className="hero-fade font-hand text-3xl text-lavender sm:text-4xl" style={{ "--d": "250ms" } as Vars}>
           hello there, I&apos;m
         </p>
         <h1 className="mt-1 font-display text-[clamp(3.4rem,11vw,8.6rem)] leading-[0.95] font-semibold tracking-[-0.02em] text-cream select-none">

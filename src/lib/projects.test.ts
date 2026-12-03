@@ -24,15 +24,14 @@ describe("isHttpsUrl", () => {
 });
 
 describe("projectActions", () => {
-  it("lists live site, code and demo in that order when all are present", () => {
+  it("lists code then demo, with no live site button even when there is a live URL", () => {
     const actions = projectActions({
       ...base,
       links: { live: "https://sample.app", code: "https://github.com/x/sample" },
       demo: { src: "/videos/sample.mp4", poster: "/videos/sample.webp", title: "Sample demo" },
     });
-    expect(actions.map((a) => a.kind)).toEqual(["live", "code", "demo"]);
-    expect(actions[0]).toMatchObject({ href: "https://sample.app", label: "Live site" });
-    expect(actions[1]).toMatchObject({ href: "https://github.com/x/sample", label: "Code" });
+    expect(actions.map((a) => a.kind)).toEqual(["code", "demo"]);
+    expect(actions[0]).toMatchObject({ href: "https://github.com/x/sample", label: "Code" });
   });
 
   it("drops links that are empty or not https, so a config value can be filled in later", () => {
@@ -46,7 +45,7 @@ describe("projectActions", () => {
       links: { live: "https://sample.app", code: "https://github.com/x/private" },
       codePrivate: "Internal to the company",
     });
-    expect(actions.map((a) => a.kind)).toEqual(["live"]);
+    expect(actions).toEqual([]);
   });
 });
 

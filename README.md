@@ -1,6 +1,6 @@
 # Korede Odubanjo — portfolio
 
-Personal site for Korede Odubanjo, a software engineer at BNB Chain who also grows audiences with short-form content. It covers his experience at BNB Chain, Pudgy Penguins and FryingPan, and five projects with live links, code and demo videos.
+Personal site for Korede Odubanjo, a software engineer at BNB Chain who also grows audiences with short-form content. It covers his experience at BNB Chain, Pudgy Penguins and FryingPan, and five projects with code and demo videos.
 
 Built with Next.js (App Router), TypeScript, Tailwind CSS v4 and shadcn/ui. Motion drives the scroll and hover animations and Lenis handles smooth scrolling. Both turn off when the visitor prefers reduced motion. The page is fully static.
 
@@ -29,11 +29,11 @@ All copy lives in `src/content/`:
 
 ### Changing a project link
 
-Edit the value in `src/content/links.ts`. Only `https://` links are rendered, and an empty string hides the button.
+Edit the value in `src/content/links.ts`. Only `https://` links are used, and an empty string hides the code button or the live address.
 
 ### Adding a link or demo to any card
 
-Each project in `projects.ts` takes optional `links.live`, `links.code`, `demo` and `screenshots`. A card shows only the buttons it has data for. Without a demo or screenshots it shows a "demo coming soon" panel instead, with the project's `keyFacts` if it has any. `codePrivate` replaces the code button with a short note explaining why the code isn't shared.
+Each project in `projects.ts` takes optional `links.live`, `links.code`, `demo` and `screenshots`. A card shows only the buttons it has data for. There is no live site button: `links.live` only names the preview frame's address bar. Without a demo or screenshots it shows a "demo coming soon" panel instead, with the project's `keyFacts` if it has any. `codePrivate` replaces the code button with a short note explaining why the code isn't shared.
 
 `missingPieces()` in `src/lib/projects.ts` lists what a card still lacks.
 

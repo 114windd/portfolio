@@ -21,6 +21,7 @@ export interface Project {
   highlights: string[];
   stack: string[];
   icon?: { src: string; alt: string };
+  /** `live` only names the preview frame's address bar; cards have no live site button. */
   links: { live?: string; code?: string };
   /** Shown in the preview frame's address bar when there's no live site to name. */
   frameLabel?: string;
@@ -33,7 +34,6 @@ export interface Project {
 }
 
 export type ProjectAction =
-  | { kind: "live"; label: string; href: string }
   | { kind: "code"; label: string; href: string }
   | { kind: "demo"; label: string; demo: ProjectDemo };
 
@@ -48,9 +48,6 @@ export function isHttpsUrl(value: string | undefined): value is string {
 
 export function projectActions(project: Project): ProjectAction[] {
   const actions: ProjectAction[] = [];
-  if (isHttpsUrl(project.links.live)) {
-    actions.push({ kind: "live", label: "Live site", href: project.links.live });
-  }
   if (!project.codePrivate && isHttpsUrl(project.links.code)) {
     actions.push({ kind: "code", label: "Code", href: project.links.code });
   }

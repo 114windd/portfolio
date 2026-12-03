@@ -14,7 +14,6 @@ export const profile = {
   firstName: "Korede",
   lastName: "Odubanjo",
   role: "Software engineer",
-  availability: "Open to growth internships at consumer and crypto apps",
   intro:
     "Software engineer at BNB Chain, previously at Pudgy Penguins. I also grow audiences: one six-month short-form campaign added 44K+ followers and 80M+ views.",
   rotating: [
